@@ -14,7 +14,7 @@ from flask import (
 )
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
-project_dir = os.path.join(os.path.dirname(script_dir), "ag-web")
+project_dir = os.path.join(os.path.dirname(script_dir), "GenericAgent")
 sys.path.insert(0, project_dir)
 
 from .auth import require_login

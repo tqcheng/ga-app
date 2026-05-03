@@ -5,7 +5,7 @@ import os
 import sys
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
-project_dir = os.path.join(script_dir, "ag-web")
+project_dir = os.path.join(script_dir, "GenericAgent")
 sys.path.insert(0, project_dir)
 sys.path.insert(0, script_dir)
 
