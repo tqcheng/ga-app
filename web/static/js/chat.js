@@ -21,6 +21,17 @@
   let acTimer = null;
 
   const STORAGE_KEY = 'ga_web_messages';
+  const AUTONOMOUS_KEY = 'ga_web_autonomous';
+
+  // Restore autonomous mode from localStorage (default: on)
+  if (localStorage.getItem(AUTONOMOUS_KEY) === null) {
+    autonomousToggle.checked = true;
+  } else {
+    autonomousToggle.checked = localStorage.getItem(AUTONOMOUS_KEY) === 'true';
+  }
+  autonomousToggle.addEventListener('change', function () {
+    localStorage.setItem(AUTONOMOUS_KEY, autonomousToggle.checked);
+  });
 
   function loadMessages() {
     try {
