@@ -2,35 +2,35 @@
 {% block content %}
 <div class="app-container">
   <aside class="sidebar">
-    <div class="sidebar-logo">GenericAgent</div>
+    <div class="sidebar-logo"><img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo"></div>
 
     <div id="config-warning" class="config-warning" style="display:none">
       LLM not configured. Check your mykey.py / mykey.json.
     </div>
 
     <div class="sidebar-section">
-      <h4>Actions</h4>
-      <button class="action-btn" onclick="newChat()">New Chat</button>
-      <button class="action-btn" onclick="abort()">Stop Task</button>
-      <button class="action-btn" onclick="toggleContinuePanel()">Continue Session</button>
-      <button class="action-btn" onclick="reinjectTools()">Reinject Tools</button>
-      <button class="action-btn" onclick="startPet()">Desktop Pet</button>
+      <h4>操作</h4>
+      <button class="action-btn" onclick="newChat()">新建对话</button>
+      <button class="action-btn" onclick="abort()">停止任务</button>
+      <button class="action-btn" onclick="toggleContinuePanel()">继续会话</button>
+      <button class="action-btn" onclick="reinjectTools()">重新注入工具</button>
+      <button class="action-btn" onclick="startPet()">桌面宠物</button>
     </div>
 
     <div class="sidebar-section">
       <label class="autonomous-label">
         <input type="checkbox" id="autonomous-toggle">
-        Autonomous Mode
+        自动模式
       </label>
     </div>
 
     <div class="sidebar-section">
-      <h4>LLM</h4>
+      <h4>大模型</h4>
       <select id="llm-select" class="llm-select" onchange="switchLLM(this.value)"></select>
     </div>
 
     <div class="sidebar-section">
-      <h4>Session Params</h4>
+      <h4>会话参数</h4>
       <div class="session-params" id="session-params">
         <label class="param-row"><span>Temperature</span>
           <input type="number" id="param-temperature" min="0" max="2" step="0.1" class="param-input"></label>
@@ -57,7 +57,7 @@
     </div>
 
     <div class="sidebar-section">
-      <h4>Services</h4>
+      <h4>服务</h4>
       <div id="service-list"></div>
     </div>
 
@@ -69,15 +69,15 @@
   <main class="chat-main">
     <div class="chat-messages" id="chat-messages"></div>
     <div class="chat-input-area">
-      <textarea class="chat-input" id="chat-input" placeholder="any task?"
+      <textarea class="chat-input" id="chat-input" placeholder="输入任何任务..."
                 rows="1" onkeydown="handleKeydown(event)"></textarea>
-      <button class="send-btn" id="send-btn" onclick="sendMessage()">Send</button>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">发送</button>
     </div>
   </main>
 
   <aside class="continue-panel" id="continue-panel">
     <div class="continue-panel-header">
-      <h4>Past Sessions</h4>
+      <h4>历史会话</h4>
       <button class="continue-panel-close" onclick="toggleContinuePanel()">&times;</button>
     </div>
     <div class="continue-panel-body" id="continue-panel-body">

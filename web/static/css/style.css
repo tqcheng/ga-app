@@ -31,10 +31,14 @@ body {
 }
 
 .sidebar-logo {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1e293b;
   margin-bottom: 24px;
+}
+
+.sidebar-logo img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  display: block;
 }
 
 .sidebar-section {
