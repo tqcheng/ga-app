@@ -1,0 +1,21 @@
+[Unit]
+Description=GenericAgent Web Panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{USER}}
+WorkingDirectory={{PROJECT_ROOT}}
+Environment="PATH={{VENV_BIN}}:/usr/local/bin:/usr/bin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+Environment="GA_WEB_PASSWORD=admin"
+ExecStart={{PYTHON}} webapp.py --host {{HOST}} --port {{PORT}} {{EXTRA_ARGS}}
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
